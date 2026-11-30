@@ -159,7 +159,7 @@ class World {
 
         let self = this;
         requestAnimationFrame(function () {
-            if (!self.isGameOver()) {
+            if (!self.isGameOver() && !self.isGameWon()) {
                 self.draw();
             }
         });
@@ -167,6 +167,10 @@ class World {
 
     isGameOver() {
         return this.character.isDead();
+    }
+
+    isGameWon() {
+        return this.level.enemies[this.level.enemies.length - 1].deathFinished;
     }
 
     addToMap(mo) {

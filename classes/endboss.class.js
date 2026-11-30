@@ -49,6 +49,8 @@ class Endboss extends MovableObject {
     isAttacking = false;
     hits = 0;
     isHurt = false;
+    deathFinished = false;
+    fallInterval;
     offset = { top: 70, left: 40, right: 40, bottom: 10 };
 
     constructor() {
@@ -87,7 +89,9 @@ class Endboss extends MovableObject {
                     this.playAnimation(this.IMAGES_WALKING);
                 } else if (this.isDead && this.currentImage < this.IMAGES_DEAD.length) {
                     this.playAnimation(this.IMAGES_DEAD);
-                    this.applyGravityEndboss();
+                    if (!this.fallInterval) {
+                        this.applyGravityEndboss();
+                    }
                 }
         }, 200);
     }
@@ -99,9 +103,20 @@ class Endboss extends MovableObject {
     }
 
     applyGravityEndboss() {
-        setInterval(() => {
+        this.fallInterval = setInterval(() => {
             this.y -= this.speedY;
             this.speedY -= this.acceleration;
+            if (this.y > 480) {
+                clearInterval(this.fallInterval);
+                this.deathFinished = true;
+                youWon();
+            }
         }, 1000 / 25);
     }
+
+    // youWonGame() {
+    //     if (this.deathFinished) {
+    //         youWon();
+    //     }
+    // }
 }

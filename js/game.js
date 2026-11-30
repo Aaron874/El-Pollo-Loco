@@ -23,7 +23,8 @@ function gameOver() {
 }
 
 function youWon() {
-
+    endScreen = new NewScreen('img/You won, you lost/You Won B.png', 0);
+    endScreen.img.onload = () => { endScreen.draw(ctx) };
 }
 
 window.addEventListener("keydown", (event) => {
