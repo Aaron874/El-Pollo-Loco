@@ -11,6 +11,6 @@ class BackgroundMusic {
             this.audio = new Audio();
             this.audio.src = path;
             this.audio.loop = true;
-            this.audio.volume = 0.3;
+            this.audio.volume = 0.1;
     }
 }
