@@ -4,7 +4,7 @@ let keyboard = new Keyboard();
 let startScreen;
 let ctx;
 let endScreen;
-let music = new BackgroundMusic();
+let music = new Sounds();
 
 function init() {
     canvas = document.getElementById('canvas');

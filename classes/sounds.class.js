@@ -1,4 +1,4 @@
-class BackgroundMusic {
+class Sounds {
 
     audio;
     BACKGROUNDSONG = 'audio/99instrumentals-latin-america-643044.mp3';
