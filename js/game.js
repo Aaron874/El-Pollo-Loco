@@ -16,6 +16,7 @@ function init() {
 function startGame() {
     startScreen = "";
     world = new World(canvas, keyboard);
+    document.getElementById('start-game').style.display = 'none';
     sounds.music.play();
 }
 
