@@ -21,14 +21,16 @@ function startGame() {
 
 function gameOver() {
     endScreen = new NewScreen('img/You won, you lost/Game over A.png', 0);
-    endScreen.draw(ctx);
-    music.music.pause();
+    endScreen.img.onload = () => {endScreen.draw(ctx);};
+    sounds.music.pause();
+    sounds.gameOverSound.play();
 }
 
 function youWon() {
     endScreen = new NewScreen('img/You won, you lost/You Won B.png', 0);
     endScreen.img.onload = () => { endScreen.draw(ctx) };
-    music.music.pause();
+    sounds.music.pause();
+    sounds.winningSound.play();
 }
 
 window.addEventListener("keydown", (event) => {

@@ -113,10 +113,4 @@ class Endboss extends MovableObject {
             }
         }, 1000 / 25);
     }
-
-    // youWonGame() {
-    //     if (this.deathFinished) {
-    //         youWon();
-    //     }
-    // }
 }

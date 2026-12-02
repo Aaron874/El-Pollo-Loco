@@ -40,6 +40,7 @@ class Character extends MovableObject {
     ];
     world;
     speed = 10;
+    gameOver;
 
     constructor() {
         super().loadImage('../img/2_character_pepe/2_walk/W-21.png');
@@ -72,9 +73,10 @@ class Character extends MovableObject {
         }, 1000 / 60);
 
 
-        setInterval(() => {
+        this.gameOver = setInterval(() => {
             if (this.isDead()) {
                 this.playAnimation(this.IMAGES_DEAD);
+                clearInterval(this.gameOver);
                 this.youLost();
             } else if (this.isHurt()) {
                 this.playAnimation(this.IMAGES_HURT);

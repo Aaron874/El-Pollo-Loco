@@ -22,6 +22,8 @@ class Sounds {
        this.pepeHurt = this.loadAudio(this.SOUND_PEPEHURT, 0.3, false);
        this.collectingCoin = this.loadAudio(this.SOUND_COLLECTINGCOIN, 0.3, false);
        this.collectingBottle = this.loadAudio(this.SOUND_COLLECTINGBOTTLE, 0.3, false);
+       this.winningSound = this.loadAudio(this.SOUND_YOUWON, 0.3, false);
+       this.gameOverSound = this.loadAudio(this.SOUND_GAMEOVER, 0.3, false);
     }
 
     loadAudio(path, vlm, loop) {
