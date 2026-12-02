@@ -12,7 +12,7 @@ class Sounds {
     SOUND_COLLECTINGCOIN = 'audio/driken5482-retro-coin-4-236671.mp3';
     SOUND_COLLECTINGBOTTLE = 'audio/litupsubway-key-collect-sfx-522219.mp3';
 
-    constructor(type) {
+    constructor() {
        this.music = this.loadAudio(this.BACKGROUNDSONG, 0.1, true);
        this.bottleHit = this.loadAudio(this.SOUND_BOTTLEHIT, 0.3, false);
        this.pepeHurt = this.loadAudio(this.SOUND_PEPEHURT, 0.3, false);
