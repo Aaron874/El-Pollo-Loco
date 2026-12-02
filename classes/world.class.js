@@ -72,6 +72,8 @@ class World {
     checkCollisions() {
         this.level.enemies.forEach((enemy) => {
             if (this.character.isColliding(enemy) && !enemy.isDead) {
+                sounds.pepeHurt.currentTime = 0;
+                sounds.pepeHurt.play();
                 this.character.hit();
                 this.statusbarHealth.setPercentage(this.character.energy);
             }
