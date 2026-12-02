@@ -4,7 +4,7 @@ let keyboard = new Keyboard();
 let startScreen;
 let ctx;
 let endScreen;
-let music = new Sounds();
+let sounds = new Sounds();
 
 function init() {
     canvas = document.getElementById('canvas');
@@ -16,19 +16,19 @@ function init() {
 function startGame() {
     startScreen = "";
     world = new World(canvas, keyboard);
-    music.audio.play();
+    sounds.music.play();
 }
 
 function gameOver() {
     endScreen = new NewScreen('img/You won, you lost/Game over A.png', 0);
     endScreen.draw(ctx);
-    music.audio.pause();
+    music.music.pause();
 }
 
 function youWon() {
     endScreen = new NewScreen('img/You won, you lost/You Won B.png', 0);
     endScreen.img.onload = () => { endScreen.draw(ctx) };
-    music.audio.pause();
+    music.music.pause();
 }
 
 window.addEventListener("keydown", (event) => {

@@ -46,8 +46,8 @@ class World {
     run() {
         setInterval(() => {
             this.checkCollisions();
-            this.checkCollection(this.bottles, this.statusbarBottle);
-            this.checkCollection(this.coins, this.statusbarCoin);
+            this.checkCollection(this.bottles, this.statusbarBottle, sounds.collectingBottle);
+            this.checkCollection(this.coins, this.statusbarCoin, sounds.collectingCoin);
             this.checkBottleHit(this.throwableObjects);
             this.checkDistanceEndboss();
         }, 200);
@@ -125,9 +125,11 @@ class World {
         });
     }
 
-    checkCollection(items, statusbar) {
+    checkCollection(items, statusbar, collectingSound) {
         items.forEach((item, index) => {
             if (this.character.isColliding(item) && statusbar.amount < 100) {
+                collectingSound.currentTime = 0;
+                collectingSound.play();
                 statusbar.isCollected();
                 statusbar.setPercentage(statusbar.amount);
                 items.splice(index, 1);
