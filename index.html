@@ -28,10 +28,12 @@
 <body onload="init()">
     <h1>El Pollo Loco</h1>
     <button onclick="startGame()" id="start-game" class="start-game">Spiel starten</button>
+    <button onclick="openDialog()" id="game-explanation" class="game-explanation">Spielablauf</button>
     <canvas id="canvas" height="480" width="720">
-
-
     </canvas>
+    <dialog class="dialog" id="dialog">
+        <span>Ziel des Spiels ist es, die Welt bis zum Endboss zu durchqueren und diesen durch das Abwerfen mit Salsa-Flaschen zu töten, ohne zu sterben. Pepe nimmt Schaden durch die Kollision mit den Hühnern. Er kann Münzen und Salsa-Flaschen aufsammeln. Mit den Pfeiltasten kann er sich nach links und rechts bewegen, mit SPACE springt er und mit "D" wirft er eine Flasche. </span>
+    </dialog>
 </body>
 
 </html>

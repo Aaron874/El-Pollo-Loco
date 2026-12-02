@@ -15,4 +15,22 @@ canvas {
     left: 300px;
     height: 50px;
     width: 150px;
+    font-size: 24px;
+}
+
+.game-explanation {
+    position: absolute;
+    top: 300px;
+    right: 300px;
+    height: 50px;
+    width: 150px;
+    font-size: 24px;
+}
+
+.dialog {
+    display: none;
+    position: absolute;
+    top: 150px;
+    height: 500px;
+    width: 500px;
 }

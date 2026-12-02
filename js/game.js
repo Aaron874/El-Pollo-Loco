@@ -22,7 +22,7 @@ function startGame() {
 
 function gameOver() {
     endScreen = new NewScreen('img/You won, you lost/Game over A.png', 0);
-    endScreen.img.onload = () => {endScreen.draw(ctx);};
+    endScreen.img.onload = () => { endScreen.draw(ctx); };
     sounds.music.pause();
     sounds.gameOverSound.play();
 }
@@ -75,3 +75,8 @@ window.addEventListener("keyup", (event) => {
         keyboard.D = false;
     }
 });
+
+function openDialog() {
+    let dialog = document.getElementById('dialog');
+    dialog.style.display = 'flex';
+}
