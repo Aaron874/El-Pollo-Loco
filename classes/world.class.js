@@ -84,6 +84,8 @@ class World {
         items.forEach((item) => {
             this.level.enemies.forEach((enemy) => {
                 if (!item.isBroken && enemy.isColliding(item) && item.isInAir()) {
+                    sounds.bottleHit.currentTime = 0;
+                    sounds.bottleHit.play();
                     item.splash();
                     if (enemy instanceof Chicken) {
                         enemy.isDead = true;
