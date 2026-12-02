@@ -8,13 +8,13 @@ class Sounds {
     SOUND_COLLECTINGBOTTLE = 'audio/litupsubway-key-collect-sfx-522219.mp3';
 
     constructor() {
-        this.loadAudio(this.BACKGROUNDSONG, 0.1);
+        this.loadAudio(this.BACKGROUNDSONG, 0.1, true);
     }
 
-    loadAudio(path, vlm) {
+    loadAudio(path, vlm, loop) {
             this.audio = new Audio();
             this.audio.src = path;
-            this.audio.loop = true;
+            this.audio.loop = loop;
             this.audio.volume = vlm;
     }
 }
