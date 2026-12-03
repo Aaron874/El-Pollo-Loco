@@ -10,27 +10,43 @@ canvas {
 }
 
 .start-game {
-    position: absolute;
-    top: 300px;
-    left: 300px;
+    position: relative;
+    top: 520px;
+    left: -250px;
     height: 50px;
     width: 150px;
     font-size: 24px;
 }
 
 .game-explanation {
-    position: absolute;
-    top: 300px;
-    right: 300px;
+    position: relative;
+    top: 100px;
+    right: -200px;
     height: 50px;
     width: 150px;
     font-size: 24px;
 }
 
 .dialog {
-    display: none;
+    padding: 0;
     position: absolute;
-    top: 150px;
-    height: 500px;
-    width: 500px;
+    top: -250px;
+    height: 185px;
+    width: 580px;
+}
+
+.dialog-closing-button {
+    position: relative;
+    right: -485px;
+    top: -10px;
+    height: 32px;
+    width: 32px;
+}
+
+.dialog-span {
+    padding-top: 40px;
+}
+
+.dialog-div {
+    padding: 40px;
 }

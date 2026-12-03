@@ -4,9 +4,11 @@ let keyboard = new Keyboard();
 let startScreen;
 let ctx;
 let endScreen;
+let dialog;
 let sounds = new Sounds();
 
 function init() {
+    dialog = document.getElementById('dialog');
     canvas = document.getElementById('canvas');
     ctx = canvas.getContext('2d');
     startScreen = new NewScreen('img/9_intro_outro_screens/start/startscreen_1.png', 0);
@@ -76,7 +78,14 @@ window.addEventListener("keyup", (event) => {
     }
 });
 
-function openDialog() {
-    let dialog = document.getElementById('dialog');
-    dialog.style.display = 'flex';
-}
+document.addEventListener('click', (event) => {
+    if (event.target.id === 'game-explanation') {
+        dialog.showModal();
+    }
+});
+
+document.addEventListener('click', (event) => {
+    if (event.target.id === 'dialog' || event.target.id === 'dialog-closing-button') {
+        dialog.close();
+    }
+});
