@@ -95,6 +95,15 @@ class Character extends MovableObject {
         intervalIds.push(this.pepeMovingInterval);
     }
 
+    endbossHit() {
+        this.energy -= 100;
+        if (this.energy < 0) {
+            this.energy = 0;
+        } else {
+            this.lastHit = new Date().getTime();
+        }
+    }
+
     youLost() {
         if (this.isDead()) {
             gameOver();

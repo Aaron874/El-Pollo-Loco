@@ -78,8 +78,13 @@ class World {
             if (this.character.isColliding(enemy) && !enemy.isDead && !this.character.isDead()) {
                 sounds.pepeHurt.currentTime = 0;
                 sounds.pepeHurt.play();
-                this.character.hit();
-                this.statusbarHealth.setPercentage(this.character.energy);
+                if (this.character.isColliding(this.level.enemies[this.level.enemies.length - 1])) {
+                    this.character.endbossHit();
+                    this.statusbarHealth.setPercentage(this.character.energy);
+                } else {
+                    this.character.hit();
+                    this.statusbarHealth.setPercentage(this.character.energy);
+                }
             }
         });
     }
