@@ -17,10 +17,10 @@ function init() {
 }
 
 function startGame() {
-    // startScreen = "";
     initLevel1();
     world = new World(canvas, keyboard);
     document.getElementById('start-game').style.display = 'none';
+    sounds.music.currentTime = 0;
     sounds.music.play();
 }
 
