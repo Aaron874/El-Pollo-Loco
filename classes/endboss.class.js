@@ -2,6 +2,8 @@ class Endboss extends MovableObject {
     y = 55;
     height = 400;
     width = 250;
+    moveLeftInterval;
+    endbossReactionInterval;
 
     IMAGES_WALKING = [
         'img/4_enemie_boss_chicken/1_walk/G1.png',
@@ -66,13 +68,13 @@ class Endboss extends MovableObject {
     }
 
     animate() {
-        setInterval(() => {
+        this.moveLeftInterval = setInterval(() => {
             if (!this.isDead && !this.isAlert && !this.isAttacking) {
                 this.moveLeft();
             }
         }, 1000 / 60);
 
-        setInterval(() => {
+        this.endbossReactionInterval = setInterval(() => {
             if (!this.isDead && this.isHurt && this.currentImage < this.IMAGES_HURT.length) {
                 this.playAnimation(this.IMAGES_HURT);
             } else
@@ -94,6 +96,8 @@ class Endboss extends MovableObject {
                     }
                 }
         }, 200);
+        intervalIds.push(this.endbossReactionInterval);
+        intervalIds.push(this.moveLeftInterval);
     }
 
     takeBottleHit() {
@@ -112,5 +116,6 @@ class Endboss extends MovableObject {
                 youWon();
             }
         }, 1000 / 25);
+        intervalIds.push(this.fallInterval);
     }
 }

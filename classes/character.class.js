@@ -41,6 +41,7 @@ class Character extends MovableObject {
     world;
     speed = 10;
     gameOver;
+    pepeMovingInterval;
 
     constructor() {
         super().loadImage('../img/2_character_pepe/2_walk/W-21.png');
@@ -53,7 +54,7 @@ class Character extends MovableObject {
     }
 
     animate() {
-        setInterval(() => {
+        this.pepeMovingInterval = setInterval(() => {
             if (this.world.keyboard.RIGHT && this.x < this.world.level.level_end_x) {
                 this.moveRight();
                 this.otherDirection = false;
@@ -90,6 +91,8 @@ class Character extends MovableObject {
                 }
             }
         }, 50);
+        intervalIds.push(this.gameOver);
+        intervalIds.push(this.pepeMovingInterval);
     }
 
     youLost() {

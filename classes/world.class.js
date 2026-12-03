@@ -28,6 +28,8 @@ class World {
     ];
     throwableObjects = [];
     drawableObject = new DrawableObject();
+    runInterval;
+    runAlsoInterval;
 
     constructor(canvas, keyboard) {
         this.ctx = canvas.getContext('2d');
@@ -44,20 +46,22 @@ class World {
     }
 
     run() {
-        setInterval(() => {
+        this.runInterval = setInterval(() => {
             this.checkCollisions();
             this.checkCollection(this.bottles, this.statusbarBottle, sounds.collectingBottle);
             this.checkCollection(this.coins, this.statusbarCoin, sounds.collectingCoin);
             this.checkBottleHit(this.throwableObjects);
             this.checkDistanceEndboss();
         }, 200);
+        intervalIds.push(this.runInterval);
     }
 
     runAlso() {
-        setInterval(() => {
+        this.runAlsoInterval = setInterval(() => {
             this.checkLandedBottles();
             this.throwableObjects = this.throwableObjects.filter(b => !b.isGone);
         }, 1000 / 60);
+        intervalIds.push(this.runAlsoInterval);
     }
 
     throwBottle() {
@@ -186,7 +190,7 @@ class World {
 
         mo.draw(this.ctx);
 
-        mo.drawFrame(this.ctx);
+        // mo.drawFrame(this.ctx);
 
         if (mo.otherDirection) {
             this.flipImageBack(mo);

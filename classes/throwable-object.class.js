@@ -17,6 +17,7 @@ class ThrowableObject extends MovableObject {
         'img/6_salsa_bottle/bottle_rotation/bottle_splash/6_bottle_splash.png'
     ];
     isGone = false;
+    bottleInterval;
 
     constructor(x, y) {
         super().loadImage('img/6_salsa_bottle/bottle_rotation/1_bottle_rotation.png');
@@ -41,6 +42,7 @@ class ThrowableObject extends MovableObject {
                 this.hasLanded = true;
             }
         }, 25);
+        intervalIds.push(this.moveInterval);
     }
 
     splash() {
@@ -50,7 +52,7 @@ class ThrowableObject extends MovableObject {
     }
 
     animate() {
-        setInterval(() => {
+        this.bottleInterval = setInterval(() => {
             if (this.isBroken) {
                 if (this.currentImage < this.IMAGES_SPLASH.length) {
                     this.playAnimation(this.IMAGES_SPLASH);
@@ -64,6 +66,7 @@ class ThrowableObject extends MovableObject {
             }
 
         }, 200);
+        intervalIds.push(this.bottleInterval);
     }
 
     isInAir() {

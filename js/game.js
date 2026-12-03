@@ -6,6 +6,7 @@ let ctx;
 let endScreen;
 let dialog;
 let sounds = new Sounds();
+let intervalIds = [];
 
 function init() {
     dialog = document.getElementById('dialog');
@@ -16,7 +17,8 @@ function init() {
 }
 
 function startGame() {
-    startScreen = "";
+    // startScreen = "";
+    initLevel1();
     world = new World(canvas, keyboard);
     document.getElementById('start-game').style.display = 'none';
     sounds.music.play();
@@ -25,6 +27,7 @@ function startGame() {
 function gameOver() {
     endScreen = new NewScreen('img/You won, you lost/Game over A.png', 0);
     endScreen.img.onload = () => { endScreen.draw(ctx); };
+    showRestartButton();
     sounds.music.pause();
     sounds.gameOverSound.play();
 }
@@ -32,6 +35,7 @@ function gameOver() {
 function youWon() {
     endScreen = new NewScreen('img/You won, you lost/You Won B.png', 0);
     endScreen.img.onload = () => { endScreen.draw(ctx) };
+    showRestartButton();
     sounds.music.pause();
     sounds.winningSound.play();
 }
@@ -89,3 +93,22 @@ document.addEventListener('click', (event) => {
         dialog.close();
     }
 });
+
+function showRestartButton() {
+    let restartButton = document.getElementById('restart-button');
+    restartButton.style.display = 'flex';
+}
+
+function restartGame() {
+    let restartButton = document.getElementById('restart-button');
+    restartButton.style.display = 'none';
+    stopWorld();
+    startGame();
+}
+
+function stopWorld() {
+    intervalIds.forEach((id) => {
+        clearInterval(id);
+    });
+    intervalIds = [];
+}
